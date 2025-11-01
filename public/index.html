@@ -272,7 +272,17 @@
                         a.textContent = username;
                         a.target = '_blank'; // Apre in una nuova scheda
                         a.rel = 'noopener noreferrer';
-                        a.className = 'text-indigo-600 hover:text-indigo-800 hover:underline py-2 inline-block';
+                        // Classi Tailwind iniziali
+                        a.className = 'text-indigo-600 hover:text-indigo-800 hover:underline py-2 inline-block transition-colors duration-150';
+                        
+                        // *** NUOVA AGGIUNTA ***
+                        // Aggiungi un listener per cambiare colore al click
+                        a.addEventListener('click', function() {
+                            // Rimuovi le classi blu e aggiungi quelle rosse + barrato
+                            this.classList.remove('text-indigo-600', 'hover:text-indigo-800');
+                            this.classList.add('text-red-600', 'hover:text-red-700', 'line-through');
+                        });
+                        
                         li.appendChild(a);
                     }
                     
