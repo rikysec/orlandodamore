@@ -258,15 +258,24 @@
                 
                 notFollowingBack.forEach(username => {
                     const li = document.createElement('li');
-                    const a = document.createElement('a');
                     
-                    a.href = "https://www.instagram.com/" + username;
-                    a.textContent = username;
-                    a.target = '_blank'; // Apre in una nuova scheda
-                    a.rel = 'noopener noreferrer';
-                    a.className = 'text-indigo-600 hover:text-indigo-800 hover:underline py-2 inline-block';
+                    if (username.startsWith("__deleted__")) {
+                        // È un account cancellato, mostra testo non cliccabile
+                        const span = document.createElement('span');
+                        span.textContent = 'Account Sconosciuto (CANCELLATO)';
+                        span.className = 'text-gray-400 italic py-2 inline-block line-through';
+                        li.appendChild(span);
+                    } else {
+                        // È un account normale, mostra link
+                        const a = document.createElement('a');
+                        a.href = "https://www.instagram.com/" + username;
+                        a.textContent = username;
+                        a.target = '_blank'; // Apre in una nuova scheda
+                        a.rel = 'noopener noreferrer';
+                        a.className = 'text-indigo-600 hover:text-indigo-800 hover:underline py-2 inline-block';
+                        li.appendChild(a);
+                    }
                     
-                    li.appendChild(a);
                     resultsList.appendChild(li);
                 });
 
@@ -310,3 +319,4 @@
 
 </body>
 </html>
+
